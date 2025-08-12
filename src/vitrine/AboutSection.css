@@ -1,0 +1,142 @@
+.about-section {
+  background-color: var(--gray-100);
+  padding: var(--spacing-9) 0;
+  overflow-x: hidden; /* Empêche les débordements pendant les animations */
+}
+
+/* ============================== */
+/* === Logique d'animation CSS === */
+/* ============================== */
+
+/* Par défaut, tous les éléments animés sont invisibles */
+.animated-item {
+  opacity: 0;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Positions de départ pour chaque direction */
+.animated-item.from-top {
+  transform: translateY(-30px);
+}
+.animated-item.from-bottom {
+  transform: translateY(30px);
+}
+.animated-item.from-left {
+  transform: translateX(-30px);
+}
+.animated-item.from-right {
+  transform: translateX(30px);
+}
+
+/* Quand la section devient visible, on anime les enfants */
+.about-section.section-visible .animated-item {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+
+/* Le reste de vos styles pour la mise en page */
+.about-content {
+  display: flex;
+  gap: var(--spacing-8);
+  align-items: center;
+  margin-top: var(--spacing-6);
+}
+
+.about-image {
+  flex: 1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+  transform: scale(1.05);
+}
+
+.about-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-7);
+}
+
+.about-text h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+  color: var(--primary-dark);
+}
+
+.about-text p, .about-text li {
+  color: var(--text-color);
+  line-height: 1.6;
+  font-size: 1.2rem;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  background-color: var(--white);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.tech-item svg {
+  color: var(--primary-color);
+}
+
+.about-problem ul {
+  padding-left: var(--spacing-5);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Styles responsives */
+@media (max-width: 1024px) {
+  .about-content {
+    flex-direction: column;
+  }
+}
+/* Styles pour la liste des problématiques résolues */
+.about-problem ul {
+  list-style: none; /* On s'assure qu'il n'y a pas de puces par défaut */
+  padding: 0;
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* Espace entre les lignes */
+}
+
+.about-problem li {
+  display: flex;
+  align-items: flex-start; /* Aligne l'icône avec le haut du texte */
+  color: var(--text-color);
+  line-height: 1.6;
+  font-size: 1.2rem;
+}
+
+.check-icon {
+  color: #16a34a; /* Couleur verte */
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0; /* Empêche l'icône de rétrécir */
+  margin-right: 0.75rem; /* Espace entre l'icône et le texte */
+  margin-top: 4px; /* Ajustement vertical pour un alignement parfait */
+}

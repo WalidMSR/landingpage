@@ -1,0 +1,131 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+  background-color: transparent;
+  padding: 1rem 0; /* Utilise var(--spacing-4) */
+}
+
+.navbar.scrolled {
+  background-color: white; /* Fond blanc au scroll */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Utilise var(--shadow-md) */
+  padding: 0.5rem 0; /* Utilise var(--spacing-2) */
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem; /* Utilise var(--spacing-4) */
+}
+
+.logo-image {
+  height: 40px; /* Ajustez la hauteur de votre logo */
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 2rem; /* Espace entre les liens */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333333; /* Utilise var(--text-color) */
+  font-weight: 500;
+  transition: color 0.3s ease;
+  position: relative; /* Nécessaire pour le trait en dessous */
+  padding-bottom: 4px; /* Espace pour le trait */
+}
+
+/* Le trait qui apparaît au survol */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--color-primary-600); /* Couleur du trait */
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%; /* Le trait prend toute la largeur au survol */
+}
+
+.nav-links a:hover {
+  color: var(--color-primary-600); /* Changement de couleur du texte au survol */
+}
+
+.nav-buttons {
+  display: flex;
+ 
+}
+
+.menu-toggle {
+  display: none; /* Caché sur grand écran par défaut */
+  cursor: pointer;
+  z-index: 1001; /* Pour être au-dessus des autres éléments */
+}
+
+/* ======================================= */
+/* === LA PARTIE RESPONSIVE (MOBILE) === */
+/* ======================================= */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* On affiche le bouton hamburger */
+  }
+
+  .nav-links {
+    /* Le menu déroulant prend tout l'écran */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* Toute la hauteur de la vue */
+    padding-top: 6rem; /* Espace pour ne pas être sous la navbar */
+    
+    /* Le fond blanc que vous vouliez */
+    background-color: white; 
+
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.5rem;
+    
+    /* Gère l'animation d'ouverture/fermeture */
+    transition: transform 0.3s ease-in-out;
+    transform: translateX(100%); /* Caché à droite par défaut */
+  }
+
+  .nav-links.active {
+    transform: translateX(0); /* Le menu glisse depuis la droite */
+  }
+
+  .nav-buttons {
+    display: none; /* On cache le bouton connexion de la barre pour le mettre dans le menu */
+  }
+
+  /* Pour afficher le bouton Connexion dans le menu déroulant */
+  .nav-links + .nav-buttons {
+    display: block;
+    position: absolute;
+    bottom: 2rem; /* En bas du menu */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0; /* Caché par défaut */
+    transition: opacity 0.3s ease 0.2s; /* Apparaît avec un léger délai */
+  }
+  
+  .nav-links.active + .nav-buttons {
+    opacity: 1; /* Visible quand le menu est actif */
+  }
+}

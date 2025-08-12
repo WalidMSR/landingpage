@@ -1,0 +1,16 @@
+/* Styles pour les éléments animés (générique) */
+.animated-item {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  
+  /* Position de départ pour l'animation du bas vers le haut */
+  .animated-item.from-bottom {
+    transform: translateY(30px);
+  }
+  
+  /* Quand le conteneur parent est visible, l'animation se déclenche */
+  .cta-anim-group.visible .animated-item {
+    opacity: 1;
+    transform: translateY(0);
+  }
